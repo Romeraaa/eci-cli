@@ -1,0 +1,10 @@
+# Normalize line endings. Shell scripts and Go must stay LF so they run on
+# Linux/macOS regardless of the checkout platform.
+* text=auto eol=lf
+*.sh text eol=lf
+*.go text eol=lf
+*.js text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.exe binary
