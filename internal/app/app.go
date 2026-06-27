@@ -5,8 +5,8 @@ package app
 import (
 	"os"
 
-	"github.com/ideatsg/eci-cli/internal/client"
-	"github.com/ideatsg/eci-cli/internal/config"
+	"github.com/Romeraaa/eci-cli/internal/client"
+	"github.com/Romeraaa/eci-cli/internal/config"
 )
 
 // App is the shared context threaded into every subcommand.

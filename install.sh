@@ -1,13 +1,13 @@
 #!/bin/sh
 # eci-cli installer. Usage:
-#   curl -fsSL https://raw.githubusercontent.com/ideatsg/eci-cli/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/Romeraaa/eci-cli/main/install.sh | sh
 #
 # Env:
 #   ECI_VERSION      version tag to install (default: latest)
 #   ECI_INSTALL_DIR  install directory (default: ~/.local/bin)
 set -eu
 
-REPO="ideatsg/eci-cli"
+REPO="Romeraaa/eci-cli"
 BIN="eci"
 INSTALL_DIR="${ECI_INSTALL_DIR:-$HOME/.local/bin}"
 

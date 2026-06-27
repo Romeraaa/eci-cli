@@ -54,7 +54,7 @@ changelog:
 
 release:
   github:
-    owner: ideatsg
+    owner: Romeraaa
     name: eci-cli
   draft: false
   prerelease: auto

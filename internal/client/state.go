@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/ideatsg/eci-cli/internal/model"
+	"github.com/Romeraaa/eci-cli/internal/model"
 )
 
 // stateMarker precedes the hydration blob in every SSR page.

@@ -3,7 +3,7 @@ package client
 import (
 	"fmt"
 
-	"github.com/ideatsg/eci-cli/internal/model"
+	"github.com/Romeraaa/eci-cli/internal/model"
 )
 
 // Search fetches the SSR search page for query and returns the products parsed

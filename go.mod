@@ -1,4 +1,4 @@
-module github.com/ideatsg/eci-cli
+module github.com/Romeraaa/eci-cli
 
 go 1.26.4
 

@@ -18,7 +18,7 @@ opcional pensada para agentes.
 ### Script (curl)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ideatsg/eci-cli/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Romeraaa/eci-cli/main/install.sh | sh
 ```
 
 Instala el binario en `~/.local/bin` (o `$ECI_INSTALL_DIR`).
@@ -26,12 +26,12 @@ Instala el binario en `~/.local/bin` (o `$ECI_INSTALL_DIR`).
 ### Go
 
 ```sh
-go install github.com/ideatsg/eci-cli/cmd/eci@latest
+go install github.com/Romeraaa/eci-cli/cmd/eci@latest
 ```
 
 ### Releases
 
-Descarga el binario para tu plataforma desde [Releases](https://github.com/ideatsg/eci-cli/releases)
+Descarga el binario para tu plataforma desde [Releases](https://github.com/Romeraaa/eci-cli/releases)
 (linux/macOS/windows, amd64/arm64). También publicado como paquete npm:
 
 ```sh

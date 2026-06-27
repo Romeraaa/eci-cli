@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/ideatsg/eci-cli/internal/app"
-	"github.com/ideatsg/eci-cli/internal/auth"
-	"github.com/ideatsg/eci-cli/internal/cart"
-	"github.com/ideatsg/eci-cli/internal/categories"
-	"github.com/ideatsg/eci-cli/internal/product"
-	"github.com/ideatsg/eci-cli/internal/search"
+	"github.com/Romeraaa/eci-cli/internal/app"
+	"github.com/Romeraaa/eci-cli/internal/auth"
+	"github.com/Romeraaa/eci-cli/internal/cart"
+	"github.com/Romeraaa/eci-cli/internal/categories"
+	"github.com/Romeraaa/eci-cli/internal/product"
+	"github.com/Romeraaa/eci-cli/internal/search"
 	"github.com/spf13/cobra"
 )
 

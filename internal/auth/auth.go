@@ -13,8 +13,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/ideatsg/eci-cli/internal/app"
-	"github.com/ideatsg/eci-cli/internal/client"
+	"github.com/Romeraaa/eci-cli/internal/app"
+	"github.com/Romeraaa/eci-cli/internal/client"
 	"github.com/spf13/cobra"
 )
 

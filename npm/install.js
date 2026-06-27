@@ -8,7 +8,7 @@ const https = require("https");
 const { execFileSync } = require("child_process");
 const zlib = require("zlib");
 
-const REPO = "ideatsg/eci-cli";
+const REPO = "Romeraaa/eci-cli";
 const VERSION = "v" + require("./package.json").version;
 
 function target() {

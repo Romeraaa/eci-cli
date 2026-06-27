@@ -11,10 +11,10 @@ import (
 	"os"
 	"strings"
 
-	"github.com/ideatsg/eci-cli/internal/app"
-	"github.com/ideatsg/eci-cli/internal/client"
-	"github.com/ideatsg/eci-cli/internal/model"
-	"github.com/ideatsg/eci-cli/internal/output"
+	"github.com/Romeraaa/eci-cli/internal/app"
+	"github.com/Romeraaa/eci-cli/internal/client"
+	"github.com/Romeraaa/eci-cli/internal/model"
+	"github.com/Romeraaa/eci-cli/internal/output"
 	"github.com/spf13/cobra"
 )
 

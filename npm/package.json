@@ -18,7 +18,7 @@
   "keywords": ["elcorteingles", "cli", "shopping", "scraper", "agent"],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ideatsg/eci-cli.git"
+    "url": "git+https://github.com/Romeraaa/eci-cli.git"
   },
   "license": "MIT"
 }
