@@ -64,6 +64,9 @@ func listCategoryTree(a *app.App, c *client.Client, query string) error {
 	if err != nil {
 		return err
 	}
+	if a.Limit > 0 && len(cats) > a.Limit {
+		cats = cats[:a.Limit]
+	}
 	return output.Categories(os.Stdout, cats, a.JSON)
 }
 
