@@ -27,8 +27,9 @@ builds:
 archives:
   - id: default
     # Produce names like eci_1.2.3_linux_amd64.tar.gz to match install.sh.
-    name_template: >-
-      {{ .ProjectName | replace "-cli" "" }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    # Binary base name is "eci"; matches install.sh and npm/install.js
+    # (eci_<version>_<os>_<arch>.<ext>).
+    name_template: "eci_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
     formats: [tar.gz]
     format_overrides:
       - goos: windows

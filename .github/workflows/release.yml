@@ -28,11 +28,14 @@ jobs:
   npm-publish:
     needs: goreleaser
     runs-on: ubuntu-latest
+    # Optional: only runs when an NPM_TOKEN secret is configured, so releases
+    # don't fail when npm publishing isn't set up.
+    if: ${{ vars.NPM_PUBLISH == 'true' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           registry-url: "https://registry.npmjs.org"
       - name: Sync version into npm package
         working-directory: npm
