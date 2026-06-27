@@ -33,11 +33,16 @@ ext="tar.gz"
 [ "$os" = "windows" ] && ext="zip"
 
 # --- resolve version ---
+# Resolve "latest" via the releases/latest redirect (no GitHub API, so it isn't
+# subject to unauthenticated API rate limits).
 ver="${ECI_VERSION:-latest}"
 if [ "$ver" = "latest" ]; then
-  ver="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" \
-    | grep -m1 '"tag_name"' | sed -E 's/.*"([^"]+)".*/\1/')" || true
-  [ -n "$ver" ] || err "no se pudo resolver la última versión (¿hay releases publicadas?)"
+  ver="$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
+    "https://github.com/$REPO/releases/latest" | sed -E 's#.*/tag/##')" || true
+  case "$ver" in
+    v*) : ;;
+    *) err "no se pudo resolver la última versión (¿hay releases publicadas?)" ;;
+  esac
 fi
 
 asset="${BIN}_${ver#v}_${os}_${arch}.${ext}"
