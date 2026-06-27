@@ -1,0 +1,24 @@
+{
+  "name": "eci-cli",
+  "version": "0.0.0",
+  "description": "CLI no oficial y amigable para agentes para elcorteingles.es",
+  "bin": {
+    "eci": "run.js"
+  },
+  "scripts": {
+    "postinstall": "node install.js"
+  },
+  "files": [
+    "run.js",
+    "install.js"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": ["elcorteingles", "cli", "shopping", "scraper", "agent"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ideatsg/eci-cli.git"
+  },
+  "license": "MIT"
+}
