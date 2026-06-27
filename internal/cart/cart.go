@@ -102,26 +102,20 @@ func mutate(a *app.App, id string, qty int, flagMax float64, set bool) error {
 		return err
 	}
 
-	// Resolve the item's price via the public search route.
+	// Resolve the item's price via the public search route (reliable, anonymous).
 	price, err := unitPrice(c, id)
 	if err != nil {
 		return fmt.Errorf("no se pudo determinar el precio de %s: %w", id, err)
 	}
 
-	// Current cart total (best effort) for guard projection.
-	_, current, err := fetchCart(c)
-	if err != nil && !errors.Is(err, client.ErrChallenged) && !errors.Is(err, client.ErrUnauthorized) {
-		return mapErr(err)
-	}
-	projected := current + price*float64(qty)
-	if set {
-		projected = current + price*float64(qty) // set semantics approximated; guard stays conservative
-	}
-
+	// Spending guard. The authenticated cart total cannot be read reliably without
+	// a verified session (Akamai-gated; see DISCOVERY.md), so the guard enforces
+	// the cost of THIS operation and fails closed.
+	opCost := price * float64(qty)
 	max := effectiveMax(a, flagMax)
-	if max > 0 && projected > max {
+	if max > 0 && opCost > max {
 		fmt.Fprintf(os.Stderr,
-			"BLOQUEADO: el total proyectado %.2f EUR supera el tope %.2f EUR.\n", projected, max)
+			"BLOQUEADO: el coste de esta operación (%.2f EUR) supera el tope %.2f EUR.\n", opCost, max)
 		return errors.New("tope de gasto superado")
 	}
 
@@ -134,7 +128,7 @@ func mutate(a *app.App, id string, qty int, flagMax float64, set bool) error {
 	if err != nil {
 		return mapErr(err)
 	}
-	fmt.Fprintf(os.Stderr, "OK (HTTP %d). Proyección de gasto: %.2f EUR.\n", res.Status, projected)
+	fmt.Fprintf(os.Stderr, "OK (HTTP %d). Coste de la operación: %.2f EUR.\n", res.Status, opCost)
 	if a.JSON {
 		os.Stdout.Write(res.Body)
 		fmt.Fprintln(os.Stdout)

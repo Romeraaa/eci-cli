@@ -67,15 +67,15 @@ func (c *Client) doAPI(method, path string, payload any) (*APIResult, error) {
 	if c.verbose {
 		c.logger.Printf("%s %s -> %d (%d bytes)", method, path, resp.StatusCode, len(data))
 	}
-	switch resp.StatusCode {
-	case http.StatusUnauthorized, http.StatusForbidden:
-		if looksChallenged(data) {
-			return nil, ErrChallenged
-		}
-		return nil, ErrUnauthorized
-	}
 	if looksChallenged(data) {
 		return nil, ErrChallenged
+	}
+	switch resp.StatusCode {
+	case http.StatusUnauthorized, http.StatusForbidden:
+		return nil, ErrUnauthorized
+	}
+	if resp.StatusCode >= 400 {
+		return nil, fmt.Errorf("HTTP %d para %s", resp.StatusCode, path)
 	}
 	return &APIResult{Status: resp.StatusCode, Body: data}, nil
 }
